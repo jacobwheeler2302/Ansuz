@@ -31,14 +31,6 @@ class General(commands.Cog):
 )
 
         embed = discord.Embed(title="Ansuz Commands", description="Here are all available commands:", color=discord.Color.blurple())
-        print("Owner ID:", interaction.guild.owner_id)
-        print("User ID:", interaction.user.id)
-        print("Is owner:", interaction.user.id == interaction.guild.owner_id)
-        print("Permissions:", interaction.user.guild_permissions)
-        print("Command permissions:", [
-        (command.name, command.default_permissions)
-        for command in self.bot.tree.get_commands()
-        ])
 
         for command in commands_list:
             embed.add_field(name=f"/{command.name}", value=command.description, inline=False)

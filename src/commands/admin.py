@@ -260,6 +260,39 @@ class Admin(commands.Cog):
         await interaction.response.send_message(f"Successfully unlocked {target_channel.mention}", ephemeral=True)
         await log_moderation(guild=interaction.guild, action="Channel Unlocked", moderator=interaction.user, target=None, reason=f"Channel: {target_channel.mention} (`{target_channel.id}`)")
 
+    
+    #set the slowmode - 0 is none
+    @app_commands.command(name="slowmode", description="Set the slowmode of a channel (0 disables slowmode)")
+    @app_commands.default_permissions(manage_channels=True)
+    @app_commands.checks.has_permissions(manage_channels=True)
+    async def slowmode(self, interaction: discord.Interaction, seconds: int, channel: discord.TextChannel = None):
+
+        if channel is None:
+            channel = interaction.channel
+
+        if seconds < 0:
+            await interaction.response.send_message("Duration cannot be negative.", ephemeral=True)
+            return
+
+        if seconds > 21600:
+            await interaction.response.send_message("Duration cannot exceed 21600 seconds (6 hours).", ephemeral=True)
+            return
+
+        try:
+            await channel.edit(slowmode_delay=seconds)
+
+            action = "Slowmode Disabled" if seconds == 0 else "Slowmode"
+
+            await log_moderation(guild=interaction.guild, action=action, moderator=interaction.user, target=None, reason=f"Slowmode for {channel.mention} set to {seconds} seconds.")
+
+            if seconds == 0:
+                await interaction.response.send_message(f"Successfully disabled slowmode in {channel.mention}.")
+            else:
+                await interaction.response.send_message(f"Successfully set slowmode in {channel.mention} to {seconds} seconds.")
+
+        except discord.Forbidden:
+            await interaction.response.send_message(no_permissions, ephemeral=True)
+
     #handles missing permissions for the user
     async def cog_app_command_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
         if isinstance(error, app_commands.MissingPermissions):
