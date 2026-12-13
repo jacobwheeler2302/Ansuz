@@ -114,4 +114,4 @@ Developed by [medapro1919](https://github.com/medapro1919).
 
 Ansuz is open-source software licensed under the [MIT License](LICENSE).
 
-Contributions, forks and improvements are welcome!
+Currently looking for someone with HTML skills to do frontend. 
