@@ -102,3 +102,9 @@ Ansuz is an actively developed project. New features, improvements and additiona
 ## Author
 
 Developed by [medapro1919](https://github.com/medapro1919).
+
+## License
+
+Ansuz is open-source software licensed under the [MIT License](LICENSE).
+
+Contributions, forks and improvements are welcome!
