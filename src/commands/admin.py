@@ -58,7 +58,7 @@ class Admin(commands.Cog):
 
         try:
             deleted = await interaction.channel.purge(**purge_options)
-            await log_moderation(guild=interaction.guild, action="Purge", moderator=interaction.user, target=member, reason="Bulk message deletion")
+            await log_moderation(guild=interaction.guild, action="Purge", moderator=interaction.user, target=member, reason=f"{interaction.user.mention} deleted {len(deleted)} messages")
             await interaction.followup.send(f"{interaction.user.mention} deleted {len(deleted)} messages.")
 
         except discord.Forbidden:
@@ -295,7 +295,7 @@ class Admin(commands.Cog):
     #create the role group
     role_group = app_commands.Group(name="role", description="Manage server roles")
 
-    #Add role to user - subcommand
+    #add role to user - subcommand
     @role_group.command(name="add", description="Give a member a role")
     @app_commands.default_permissions(manage_roles=True)
     @app_commands.checks.has_permissions(manage_roles=True)
@@ -322,7 +322,7 @@ class Admin(commands.Cog):
         await interaction.response.send_message(f"{interaction.user.mention} successfully gave {member.mention} the role{role.mention}", allowed_mentions=discord.AllowedMentions.none())
         await log_moderation(guild=interaction.guild, action="Role Added", moderator=interaction.user, target=member, reason=f"Assigned {role.mention} to {member.mention}")
 
-    # View info about role - subcommand
+    #view info about role - subcommand
     @role_group.command(name="info", description="View information about a role")
     @app_commands.default_permissions(manage_roles=True)
     @app_commands.checks.has_permissions(manage_roles=True)
@@ -360,8 +360,7 @@ class Admin(commands.Cog):
 
         await interaction.response.send_message(embed=embed, allowed_mentions=discord.AllowedMentions.none())
 
-
-    #Remove role from user - subcommand
+    #remove role from user - subcommand
     @role_group.command(name="remove", description="Remove a role from a member")
     @app_commands.default_permissions(manage_roles=True)
     @app_commands.checks.has_permissions(manage_roles=True)
@@ -388,6 +387,38 @@ class Admin(commands.Cog):
         await interaction.response.send_message(f"{interaction.user.mention} successfully removed {role.mention} from {member.mention}", allowed_mentions=discord.AllowedMentions.none())
         await log_moderation(guild=interaction.guild, action="Role Removed", moderator=interaction.user, target=member, reason=f"Removed {role.mention} from {member.mention}")
     
+    #create a role - subcommand
+    @role_group.command(name="create", description="Create a new server role")
+    @app_commands.default_permissions(manage_roles=True)
+    @app_commands.checks.has_permissions(manage_roles=True)
+    async def role_create(self, interaction: discord.Interaction, name: str, colour: str = None, mentionable: bool = False, hoistable: bool = False):
+        try:
+            role = await interaction.guild.create_role(name=name, colour=discord.Colour.from_str(colour) if colour else discord.Colour.default(), mentionable=mentionable, hoist=hoistable)
+
+        except discord.Forbidden:
+            await interaction.response.send_message(no_permissions , ephemeral=True)
+            return
+
+        await interaction.response.send_message(f"{interaction.user.mention} successfully created {role.mention}", allowed_mentions=discord.AllowedMentions.none())
+        await log_moderation(guild=interaction.guild, action="Role Created", moderator=interaction.user, target=None, reason=f"Created a new role: {role.mention}")
+
+    #delete a role - subcommand
+    @role_group.command(name="delete", description="Delete a server role")
+    @app_commands.default_permissions(manage_roles=True)
+    @app_commands.checks.has_permissions(manage_roles=True)
+    async def role_delete(self, interaction: discord.Interaction, role: discord.Role):
+        role_name = role.name
+
+        try:
+            await role.delete()
+
+        except discord.Forbidden:
+            await interaction.response.send_message(no_permissions, ephemeral=True)
+            return
+
+        await interaction.response.send_message(f"{interaction.user.mention} successfully deleted the role {role_name}", allowed_mentions=discord.AllowedMentions.none())
+        await log_moderation(guild=interaction.guild, action="Role Deleted", moderator=interaction.user, target=None, reason=f"Deleted a role: {role_name}")
+
 
     #handles missing permissions for the user
     async def cog_app_command_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
