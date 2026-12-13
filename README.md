@@ -2,6 +2,13 @@
 
 A multi-purpose Discord bot built with Python and `discord.py`, focused on server moderation, administration and management.
 
+<a href="https://gitscore.live/repo-analyzer/jacobwheeler2302/Ansuz">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://gitscore.live/api/badge/repo/jacobwheeler2302/Ansuz?style=card&theme=dark" />
+    <img src="https://gitscore.live/api/badge/repo/jacobwheeler2302/Ansuz?style=card" alt="GitScore Repo Score for jacobwheeler2302/Ansuz" />
+  </picture>
+</a>
+
 ## Features
 
 ### Moderation
