@@ -13,6 +13,16 @@ A Discord bot for server moderation and utilities, built with Python, `discord.p
 
 `<required>` `[optional]`
 
+## Features
+
+- Comprehensive server moderation
+- Role management and administration
+- Moderation logging
+- Member and server information
+- Interactive polls
+- Persistent warning storage using SQLite
+- Slash-command interface
+
 ### Moderation
 
 | Command | Action | Permission |
@@ -121,11 +131,10 @@ Data (log channel settings and warnings, keyed by server ID) is stored in `ansuz
 
 Looking for someone with HTML skills to build a frontend.
 
-If you found this helpful please consider buying me a cofee: https://buymeacoffee.com/jacobwheeler2302
-
+If you found this helpful please consider buying me a coffee: [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20Ansuz-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/jacobwheeler2302)
 ## Author
 
-[medapro1919](https://github.com/medapro1919)
+[jacobwheeler2302](https://github.com/jacobwheeler2302)
 
 ## Licence
 
