@@ -77,7 +77,6 @@ class Admin(commands.Cog):
     @app_commands.checks.has_permissions(kick_members=True)
     async def kick(self, interaction: discord.Interaction, member: discord.Member, reason: str):
         if not await outranks(interaction, member):
-            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
             return
         try:
             await member.kick(reason=reason)
@@ -92,7 +91,6 @@ class Admin(commands.Cog):
     @app_commands.checks.has_permissions(ban_members=True)
     async def ban(self, interaction: discord.Interaction, member: discord.Member, reason: str):
         if not await outranks(interaction, member):
-            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
             return
         try:
             await member.ban(reason=reason)
@@ -121,7 +119,6 @@ class Admin(commands.Cog):
     @app_commands.checks.has_permissions(moderate_members=True)
     async def warn(self, interaction: discord.Interaction, member: discord.Member, reason: str):
         if not await outranks(interaction, member):
-            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
             return
 
         warning_id = add_warning(guild_id=interaction.guild.id, user_id=member.id, moderator_id=interaction.user.id, reason=reason)
@@ -147,7 +144,7 @@ class Admin(commands.Cog):
             date = discord.utils.format_dt(datetime.fromisoformat(timestamp), style="f")
             if len(reason) > 300:
                 reason = reason[:297] + "..."
-        embed.add_field(name=f"Warning #{warning_id}", value=f"**Reason:** {reason}\n**Moderator:** <@{moderator_id}>\n**Date:** {date}", inline=False)
+            embed.add_field(name=f"Warning #{warning_id}", value=f"**Reason:** {reason}\n**Moderator:** <@{moderator_id}>\n**Date:** {date}", inline=False)
 
         embed.set_footer(text=f"Showing {min(len(warnings), 10)} of {len(warnings)} warnings")
 
@@ -218,7 +215,6 @@ class Admin(commands.Cog):
         duration = timedelta(minutes=minutes)
 
         if not await outranks(interaction, member):
-            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
             return
 
         if minutes <= 0:
@@ -437,7 +433,7 @@ class Admin(commands.Cog):
         role_name = role.name
 
         if interaction.user.id != interaction.guild.owner_id:
-            if role >= interaction.guild.user.top_role:
+            if role >= interaction.user.top_role:
                 await interaction.response.send_message("You cannot remove a role equal to or higher than your highest role.", ephemeral=True)
                 return
 
