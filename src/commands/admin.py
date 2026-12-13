@@ -46,7 +46,7 @@ class Admin(commands.Cog):
             await interaction.followup.send("Not a valid number. Try again.", ephemeral=True)
             return
 
-        purge_options = {"limit": amount, "bulk": True}
+        purge_options = {"limit": amount, "bulk": True, "oldest_first": False}
 
         if minutes is not None:
             purge_options["after"] = now - timedelta(minutes=minutes)
@@ -248,7 +248,7 @@ class Admin(commands.Cog):
         target_channel = channel or interaction.channel
 
         overwrite = target_channel.overwrites_for(interaction.guild.default_role)
-        overwrite.send_messages = True
+        overwrite.send_messages = None
 
         try:
             await target_channel.set_permissions(interaction.guild.default_role, overwrite=overwrite)
