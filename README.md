@@ -121,6 +121,8 @@ Data (log channel settings and warnings, keyed by server ID) is stored in `ansuz
 
 Looking for someone with HTML skills to build a frontend.
 
+If you found this helpful please consider buying me a cofee: https://buymeacoffee.com/jacobwheeler2302
+
 ## Author
 
 [medapro1919](https://github.com/medapro1919)
@@ -128,3 +130,5 @@ Looking for someone with HTML skills to build a frontend.
 ## Licence
 
 [MIT](LICENSE)
+
+
