@@ -19,7 +19,7 @@ async def log_moderation(guild: discord.Guild, action: str, moderator: discord.M
     if target is None:
         target_display = "N/A"
     else:
-        target_display = f"{target.mention}\n`{target.id}`"
+        target_display = f"{target.mention}\n\n`{target.id}`"
 
     embed = discord.Embed(title=f"Moderation: {action}", color=discord.Color.orange(), timestamp=discord.utils.utcnow())
 

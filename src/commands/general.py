@@ -106,26 +106,6 @@ class General(commands.Cog):
 
         await interaction.response.send_message(embed=embed)
 
-    #show info for specified role
-    @app_commands.command(name="roleinfo", description="Info about the specified role")
-    async def roleinfo(self, interaction : discord.Interaction, role : discord.Role):
-        role_info = {
-            "rolename": role.name, 
-            "rolecolour": str(role.colour), 
-            "roleID": role.id,
-            "mentionable": role.mentionable,
-            "usernumbers": len(role.members)
-            }
-        embed = discord.Embed(title=f"Info about {role.name}", description=f"Here is the info for {role.name}", color=discord.Color.blurple())
-
-        embed.add_field(name="Name", value=role_info["rolename"], inline=True)
-        embed.add_field(name="Colour", value=role_info["rolecolour"], inline=True)
-        embed.add_field(name="Role ID", value=role_info["roleID"], inline=True)
-        embed.add_field(name="Mentionable?", value=role_info["mentionable"], inline=True)
-        embed.add_field(name="No. of Users", value=role_info["usernumbers"], inline=True)
-
-        await interaction.response.send_message(embed=embed)
-
     #shows info for the specified channel
     @app_commands.command(name="channelinfo", description="Shows information for the specified channel")
     async def channelinfo(self, interaction : discord.Interaction, channel: discord.abc.GuildChannel = None):
