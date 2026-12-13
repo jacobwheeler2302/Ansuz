@@ -13,6 +13,13 @@ class ResetView(discord.ui.View):
     async def on_timeout(self):
         self.clear_items()
 
+#defining outranking for commands
+async def outranks(interaction: discord.Interaction, member: discord.Member) -> bool:
+    if interaction.user.id == interaction.guild.owner_id or interaction.user.top_role > member.top_role:
+        return True
+    await interaction.response.send_message("You can't moderate someone with an equal or higher role.", ephemeral=True)
+    return False
+
 class Admin(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -69,6 +76,9 @@ class Admin(commands.Cog):
     @app_commands.default_permissions(kick_members=True)
     @app_commands.checks.has_permissions(kick_members=True)
     async def kick(self, interaction: discord.Interaction, member: discord.Member, reason: str):
+        if not await outranks(interaction, member):
+            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
+            return
         try:
             await member.kick(reason=reason)
             await log_moderation(guild=interaction.guild, action="Kick", moderator=interaction.user, target=member, reason=reason)
@@ -81,6 +91,9 @@ class Admin(commands.Cog):
     @app_commands.default_permissions(ban_members=True)
     @app_commands.checks.has_permissions(ban_members=True)
     async def ban(self, interaction: discord.Interaction, member: discord.Member, reason: str):
+        if not await outranks(interaction, member):
+            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
+            return
         try:
             await member.ban(reason=reason)
             await log_moderation(guild=interaction.guild, action="Ban", moderator=interaction.user, target=member, reason=reason)
@@ -107,6 +120,10 @@ class Admin(commands.Cog):
     @app_commands.default_permissions(moderate_members=True)
     @app_commands.checks.has_permissions(moderate_members=True)
     async def warn(self, interaction: discord.Interaction, member: discord.Member, reason: str):
+        if not await outranks(interaction, member):
+            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
+            return
+
         warning_id = add_warning(guild_id=interaction.guild.id, user_id=member.id, moderator_id=interaction.user.id, reason=reason)
         
         await log_moderation(guild=interaction.guild, action="Warn", moderator=interaction.user, target=member, reason=reason)
@@ -125,10 +142,16 @@ class Admin(commands.Cog):
             return
 
         embed = discord.Embed(title=f"Warnings for {member}", color=discord.Color.orange())
-        for warning_id, moderator_id, reason, timestamp in warnings:
-            embed.add_field(name=f"Warning #{warning_id}", value=f"**Reason:** {reason}\n**Moderator:** <@{moderator_id}>\n**Date:** {timestamp}", inline=False)
-        
-        await interaction.response.send_message(embed=embed, ephemeral=False)
+
+        for warning_id, moderator_id, reason, timestamp in warnings[:10]:
+            date = discord.utils.format_dt(datetime.fromisoformat(timestamp), style="f")
+            if len(reason) > 300:
+                reason = reason[:297] + "..."
+        embed.add_field(name=f"Warning #{warning_id}", value=f"**Reason:** {reason}\n**Moderator:** <@{moderator_id}>\n**Date:** {date}", inline=False)
+
+        embed.set_footer(text=f"Showing {min(len(warnings), 10)} of {len(warnings)} warnings")
+
+        await interaction.response.send_message(embed=embed)
    
     #COMPLETELY RESET THE BOT
     @app_commands.command(name="reset", description="Completely reset Ansuz's database")
@@ -193,6 +216,10 @@ class Admin(commands.Cog):
     @app_commands.checks.has_permissions(moderate_members=True)
     async def timeout(self, interaction: discord.Interaction, member: discord.Member,  minutes: int, reason: str = "No reason provided"):
         duration = timedelta(minutes=minutes)
+
+        if not await outranks(interaction, member):
+            await interaction.response.send_message("You do not have permission to do that", ephemeral=True)
+            return
 
         if minutes <= 0:
             await interaction.response.send_message("Duration must be greater than 0 minutes.", ephemeral=True)
@@ -408,6 +435,11 @@ class Admin(commands.Cog):
     @app_commands.checks.has_permissions(manage_roles=True)
     async def role_delete(self, interaction: discord.Interaction, role: discord.Role):
         role_name = role.name
+
+        if interaction.user.id != interaction.guild.owner_id:
+            if role >= interaction.guild.user.top_role:
+                await interaction.response.send_message("You cannot remove a role equal to or higher than your highest role.", ephemeral=True)
+                return
 
         try:
             await role.delete()
