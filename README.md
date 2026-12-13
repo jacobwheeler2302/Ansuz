@@ -1,6 +1,6 @@
 # Ansuz
 
-A multi-purpose Discord bot built with Python and `discord.py`, focused on server moderation, administration and management.
+A Discord bot for server moderation and utilities, built with Python, `discord.py` and SQLite.
 
 <a href="https://gitscore.live/repo-analyzer/jacobwheeler2302/Ansuz">
   <picture>
@@ -9,109 +9,122 @@ A multi-purpose Discord bot built with Python and `discord.py`, focused on serve
   </picture>
 </a>
 
-## Features
+## Commands
+
+`<required>` `[optional]`
 
 ### Moderation
-- `/kick` — Kick a member.
-- `/ban` — Ban a member.
-- `/unban` — Unban a user.
-- `/warn` — Issue a warning.
-- `/warnings` — View a member's warnings.
-- `/unwarn` — Remove a warning.
-- `/timeout` — Temporarily timeout a member.
-- `/untimeout` — Remove a member's timeout.
-- `/purge` — Bulk-delete messages.
-- `/lock` — Lock a channel.
 
-### Administration
-- `/setup` — Configure the server's moderation log channel.
-- `/reset` — Reset Ansuz's database (bot owner only).
-- `/help` — View available commands.
+| Command | Action | Permission |
+| --- | --- | --- |
+| `/kick <member> <reason>` | Kick a member | Kick Members |
+| `/ban <member> <reason>` | Ban a member | Ban Members |
+| `/unban <user_id> <reason>` | Unban a user | Ban Members |
+| `/warn <member> <reason>` | Warn a member | Moderate Members |
+| `/warnings <member>` | List a member's warnings | Moderate Members |
+| `/unwarn <warning_id>` | Remove a warning | Moderate Members |
+| `/timeout <member> <minutes> [reason]` | Time out a member (max 28 days) | Moderate Members |
+| `/untimeout <member> [reason]` | Remove a timeout | Moderate Members |
+| `/purge [member] [amount] [minutes]` | Bulk-delete messages | Manage Messages |
+| `/lock [channel]` | Stop `@everyone` sending messages | Manage Channels |
+| `/unlock [channel]` | Allow `@everyone` to send messages | Manage Channels |
+| `/slowmode <seconds> [channel]` | Set slowmode (0 disables, max 6 hours) | Manage Channels |
 
-### Logging
-- Automatic moderation logs.
-- Records moderators, affected users, reasons and timestamps.
-- Configurable logging channel for each server.
+> **Warning:** `/purge` with no options deletes every message it can in the current channel.
 
-## Technology
+### Roles
 
-- **Python** — Main programming language.
-- **discord.py** — Discord API integration.
-- **SQLite** — Persistent data storage.
-- **python-dotenv** — Environment variable management.
+| Command | Action | Permission |
+| --- | --- | --- |
+| `/role add <member> <role>` | Give a member a role | Manage Roles |
+| `/role remove <member> <role>` | Remove a role from a member | Manage Roles |
+| `/role create <name> [colour] [mentionable] [hoistable]` | Create a role (colour as hex, e.g. `#ff8800`) | Manage Roles |
+| `/role delete <role>` | Delete a role | Manage Roles |
+| `/role info <role>` | Show a role's details and permissions | Manage Roles |
 
-## Project Structure
+### Utility
 
-```text
-Ansuz/
-├── src/
-│   ├── commands/
-│   │   ├── admin.py
-│   │   └── general.py
-│   ├── config.py
-│   ├── mod_logging.py
-│   └── main.py
-├── .env
-├── .gitignore
-├── Ansuz.db
-├── requirements.txt
-└── README.md
-```
+| Command | Action |
+| --- | --- |
+| `/help` | List commands |
+| `/ping` | Show bot latency |
+| `/poll <question> <minutes> <answer-1> <answer-2> [answer-3] [answer-4]` | Run a reaction poll and post the results |
+| `/userinfo [member]` | Member details |
+| `/serverinfo` | Server details |
+| `/channelinfo [channel]` | Channel details |
+| `/emojiinfo <emoji>` | Custom emoji details |
+| `/viewpfp [member]` | Show a profile picture |
+| `/botinfo` | Bot details |
+
+Polls are not saved: restarting the bot cancels their results.
+
+### Admin
+
+| Command | Action | Who |
+| --- | --- | --- |
+| `/setup <channel>` | Set the moderation log channel | Administrator |
+| `/reset` | Wipe all data for **every** server, after confirmation | Bot owner |
+
+## Logging
+
+Once `/setup` is run, moderation and role actions are posted to the log channel with the moderator, target, reason and time.
 
 ## Setup
 
-1. Clone the repository:
+Requires **Python 3.10+** and a [Discord application](https://discord.com/developers/applications) with a bot user.
+
+1. In the Developer Portal, under **Bot**, enable the **Server Members** and **Message Content** intents.
+
+2. Invite the bot with the `bot` and `applications.commands` scopes and these permissions: View Channels, Send Messages, Embed Links, Add Reactions, Read Message History, Manage Messages, Manage Channels, Manage Roles, Kick Members, Ban Members, Moderate Members.
+
+3. Place the bot's role above any member or role it needs to manage.
+
+4. Clone and install:
 
    ```bash
    git clone https://github.com/jacobwheeler2302/Ansuz.git
    cd Ansuz
-   ```
-
-2. Create and activate a virtual environment:
-
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. Install dependencies:
-
-   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate    # Windows: .venv\Scripts\activate
    pip install -r requirements.txt
    ```
 
-4. Create a `.env` file in the project root:
+5. Create `.env` in the project root:
 
    ```env
    BOT_TOKEN=your_discord_bot_token
    ```
 
-5. Start the bot:
+6. Set `OWNER_ID` in `src/commands/admin.py` to your Discord user ID. This controls who can run `/reset`.
+
+7. Run from the project root:
 
    ```bash
    python -m src.main
    ```
 
-## Database
+## Project structure
 
-Ansuz uses SQLite to store persistent server data, including:
+```text
+src/
+├── commands/
+│   ├── admin.py      # Setup, moderation and role commands
+│   └── general.py    # Utility commands and polls
+├── config.py         # SQLite storage
+├── mod_logging.py    # Log channel embeds
+└── main.py           # Entry point
+```
 
-- Server configuration.
-- Moderation log channel settings.
-- Member warnings.
+Data (log channel settings and warnings, keyed by server ID) is stored in `ansuz.db`.
 
-Each server's data is associated with its Discord server ID.
+## Contributing
 
-## Development
-
-Ansuz is an actively developed project. New features, improvements and additional server management tools are planned.
+Looking for someone with HTML skills to build a frontend.
 
 ## Author
 
-Developed by [medapro1919](https://github.com/medapro1919).
+[medapro1919](https://github.com/medapro1919)
 
-## License
+## Licence
 
-Ansuz is open-source software licensed under the [MIT License](LICENSE).
-
-Currently looking for someone with HTML skills to do frontend. 
+[MIT](LICENSE)
