@@ -56,7 +56,7 @@ Ansuz/
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/medapro1919/Ansuz.git
+   git clone https://github.com/jacobwheeler2302/Ansuz.git
    cd Ansuz
    ```
 
