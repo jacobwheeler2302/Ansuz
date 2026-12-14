@@ -2,7 +2,7 @@ import sqlite3
 from datetime import datetime, timezone
 import json
 
-connection = sqlite3.connect("ansuz.db")
+connection = sqlite3.connect("/data/ansuz.db")
 cursor = connection.cursor()
 
 #create table
