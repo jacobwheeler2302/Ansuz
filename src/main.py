@@ -22,6 +22,7 @@ class Ansuz(commands.Bot):
     async def setup_hook(self):
         await self.load_extension("src.commands.general")
         await self.load_extension("src.commands.admin")
+        await self.load_extension("src.commands.role")
 
         await self.tree.sync()
 
