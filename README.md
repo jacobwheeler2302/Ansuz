@@ -118,11 +118,13 @@ Requires **Python 3.10+** and a [Discord application](https://discord.com/develo
 ```text
 src/
 ├── commands/
-│   ├── admin.py      # Setup, moderation and role commands
-│   └── general.py    # Utility commands and polls
-├── config.py         # SQLite storage
-├── mod_logging.py    # Log channel embeds
-└── main.py           # Entry point
+│   ├── admin.py      # Setup and moderation commands
+│   ├── general.py    # Utility commands and polls
+│   └── role.py       # Role management commands
+│
+├── config.py         # SQLite storage and configuration
+├── mod_logging.py    # Moderation log embeds
+└── main.py           # Bot entry point
 ```
 
 Data (log channel settings and warnings, keyed by server ID) is stored in `ansuz.db`.
