@@ -23,6 +23,7 @@ class Ansuz(commands.Bot):
         await self.load_extension("src.commands.general")
         await self.load_extension("src.commands.admin")
         await self.load_extension("src.commands.role")
+        await self.load_extension("src.commands.automod")
 
         await self.tree.sync()
 
