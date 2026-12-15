@@ -5,7 +5,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-async def log_moderation(guild: discord.Guild, action: str, moderator: discord.Member, target: discord.Member | discord.User | None, reason: str):
+async def log_moderation(guild: discord.Guild, action: str, moderator: discord.Member | discord.ClientUser, target: discord.Member | discord.User | None, reason: str):
     channel_id = get_log_channel(guild.id)
 
     if channel_id is None:
