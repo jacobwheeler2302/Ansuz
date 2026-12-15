@@ -32,6 +32,14 @@ class MessageFilterSelect(discord.ui.Select):
 
         await interaction.response.edit_message(embed=embed, view=MessageFilterSettingsView(feature, interaction.guild.id))
 
+class BaseMenuView(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=300)
+
+    @discord.ui.button(label="Back to Main Menu", emoji="⬅️", style=discord.ButtonStyle.secondary)
+    async def back(self, interaction: discord.Interaction, button: discord.ui.Button):
+        embed = discord.Embed(title="Ansuz AutoModeration", description="Configure and manage your server's AutoModeration.", color=discord.Color.blurple())
+        await interaction.response.edit_message(embed=embed, view=AutoModMainView())
 
 class MessageFilterSettingsView(BaseMenuView):
     def __init__(self, feature: str, guild_id: int):
@@ -105,16 +113,6 @@ class AutoModMainView(discord.ui.View):
     async def logs(self, interaction: discord.Interaction, button: discord.ui.Button):
         embed = discord.Embed(title="Moderation Logs", description="View recent AutoMod actions.", color=discord.Color.blurple())
         await interaction.response.edit_message(embed=embed, view=LogsView())
-
-
-class BaseMenuView(discord.ui.View):
-    def __init__(self):
-        super().__init__(timeout=300)
-
-    @discord.ui.button(label="Back to Main Menu", emoji="⬅️", style=discord.ButtonStyle.secondary)
-    async def back(self, interaction: discord.Interaction, button: discord.ui.Button):
-        embed = discord.Embed(title="Ansuz AutoModeration", description="Configure and manage your server's AutoModeration.", color=discord.Color.blurple())
-        await interaction.response.edit_message(embed=embed, view=AutoModMainView())
 
 
 class MessageFiltersView(BaseMenuView):
