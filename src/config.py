@@ -2,7 +2,8 @@ import sqlite3
 from datetime import datetime, timezone
 import json
 
-connection = sqlite3.connect("/data/ansuz.db")
+#BEFORE HOSTING IT AGAIN CHANGE THE NEXT LINE TO data/ansuz.db
+connection = sqlite3.connect("ansuz.db")
 cursor = connection.cursor()
 
 #create table
@@ -128,7 +129,7 @@ def reset_database():
 
 
 AUTOMOD_DEFAULTS = {
-    # Message protection
+    #message protection
     "spam": {
         "enabled": 0,
         "threshold": 5,
@@ -193,7 +194,7 @@ AUTOMOD_DEFAULTS = {
         "settings": {}
     },
     "blocked_words": {
-        "enabled": 0,
+        "enabled": 1,
         "threshold": 1,
         "interval_seconds": 0,
         "action": "delete",
@@ -207,7 +208,7 @@ AUTOMOD_DEFAULTS = {
         "settings": {}
     },
 
-    # Member protection
+    #member protection
     "join_spam": {
         "name": "Join Spam",
         "enabled": 0,
@@ -394,13 +395,13 @@ cursor.execute("""
     ON automod_logs (guild_id, timestamp)
 """)
 
-# Warning lookup index
+#warning lookup index
 cursor.execute("""
     CREATE INDEX IF NOT EXISTS idx_warnings_guild_user
     ON warnings (guild_id, user_id)
 """)
 
-# AutoMod feature lookup index
+#autoMod feature lookup index
 cursor.execute("""
     CREATE INDEX IF NOT EXISTS idx_automod_config_guild
     ON automod_config (guild_id)

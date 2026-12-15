@@ -70,5 +70,15 @@ async def on_app_command_error(interaction: discord.Interaction, error: app_comm
     else:
         await interaction.response.send_message(message, ephemeral=True)
 
-# Run bot
+#look at messages being sent
+@bot.event
+async def on_message(message: discord.Message):
+    await bot.automod.process_message(message)
+    
+#look at edited messages
+@bot.event
+async def on_message_edit(before: discord.Message, after: discord.Message):
+    await bot.automod.process_message(after)
+
+#run bot
 bot.run(TOKEN)

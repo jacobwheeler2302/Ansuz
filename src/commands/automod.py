@@ -1,7 +1,7 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from src.config import get_automod_settings
+from src.config import get_automod_settings, add_blocked_word
 
 
 class AutoMod(commands.Cog):
@@ -10,7 +10,7 @@ class AutoMod(commands.Cog):
 
     automod_group = app_commands.Group(name="automod", description="Configure Ansuz AutoModeration")
 
-   
+    #show the status of all the settings
     @automod_group.command(name="status", description="View AutoModeration settings")
     @app_commands.default_permissions(manage_guild=True)
     @app_commands.checks.has_permissions(manage_guild=True)
@@ -32,6 +32,20 @@ class AutoMod(commands.Cog):
             embed.add_field(name=config.get("name", feature.replace("_", " ").title()), value=value, inline=True)
 
         await interaction.response.send_message(embed=embed, ephemeral=True)
+
+    @app_commands.choices(match_type=[app_commands.Choice(name="Contains", value="contains"), app_commands.Choice(name="Exact", value="exact")])
+
+    #add a word to the blocklist
+    @automod_group.command(name="addword", description="Add a word to the blocked words list")
+    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def automod_addword(self, interaction: discord.Interaction, word: str, match_type: app_commands.Choice[str]):
+        guild_id = interaction.guild.id
+
+        add_blocked_word(guild_id, word, match_type=match_type.value)
+        await interaction.response.send_message(f"Successfully added `{word}` to the blocked words list using `{match_type.value}`")
+
+
 
 
 
