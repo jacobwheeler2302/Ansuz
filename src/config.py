@@ -209,6 +209,7 @@ AUTOMOD_DEFAULTS = {
 
     # Member protection
     "join_spam": {
+        "name": "Join Spam",
         "enabled": 0,
         "threshold": 5,
         "interval_seconds": 10,
@@ -216,6 +217,7 @@ AUTOMOD_DEFAULTS = {
         "settings": {}
     },
     "account_age": {
+        "name": "Account Age",
         "enabled": 0,
         "threshold": 7,
         "interval_seconds": 0,
@@ -223,6 +225,7 @@ AUTOMOD_DEFAULTS = {
         "settings": {}
     },
     "nickname_changes": {
+        "name": "Nickname Changes",
         "enabled": 0,
         "threshold": 3,
         "interval_seconds": 60,
@@ -230,6 +233,7 @@ AUTOMOD_DEFAULTS = {
         "settings": {}
     },
     "username_changes": {
+        "name": "Username Changes",
         "enabled": 0,
         "threshold": 3,
         "interval_seconds": 60,
@@ -259,13 +263,13 @@ def get_automod_settings(guild_id: int):
     }
 
     for feature, enabled, threshold, interval, action, settings_json in results:
-        settings[feature] = {
+        settings[feature].update({
             "enabled": enabled,
             "threshold": threshold,
             "interval_seconds": interval,
             "action": action,
             "settings": json.loads(settings_json)
-        }
+        })
 
     return settings
 

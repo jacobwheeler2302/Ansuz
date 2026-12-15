@@ -29,7 +29,7 @@ class AutoMod(commands.Cog):
                 f"**Interval:** {config['interval_seconds']} seconds"
             )
 
-            embed.add_field(name=feature.capitalize(), value=value, inline=True)
+            embed.add_field(name=config.get("name", feature.replace("_", " ").title()), value=value, inline=True)
 
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
