@@ -3,6 +3,7 @@ import os
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
+from discord import app_commands
 
 # Configuration
 load_dotenv()
@@ -43,11 +44,28 @@ async def on_guild_join(guild: discord.Guild):
         except discord.Forbidden:
             print(f"Couldn't DM the owner of {guild.name}.")
 
-# Events
+#events
 @bot.event
 async def on_ready():
     print(f"Ansuz is online as {bot.user}!")
 
+#hadling errors
+@bot.tree.error
+async def on_app_command_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
+    if isinstance(error, app_commands.MissingPermissions):
+        message = "You don't have permission to use this command."
+
+    elif isinstance(error, app_commands.BotMissingPermissions):
+        message = "I don't have the required permissions to do that."
+
+    else:
+        print(f"Slash command error: {error}")
+        message = "An unexpected error occurred."
+
+    if interaction.response.is_done():
+        await interaction.followup.send(message, ephemeral=True)
+    else:
+        await interaction.response.send_message(message, ephemeral=True)
 
 # Run bot
 bot.run(TOKEN)
