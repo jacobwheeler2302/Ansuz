@@ -39,6 +39,42 @@ class MessageFilterSettingsView(BaseMenuView):
         self.feature = feature
         self.guild_id = guild_id
 
+        settings = get_automod_settings(guild_id)
+        enabled = settings[feature]["enabled"]
+
+        button_label = "Disable Filter" if enabled else "Enable Filter"
+        button_style = (discord.ButtonStyle.danger if enabled else discord.ButtonStyle.success)
+
+        button = discord.ui.Button(label=button_label, style=button_style)
+
+        button.callback = self.toggle_filter
+        self.add_item(button)
+
+    async def toggle_filter(self, interaction: discord.Interaction):
+        settings = get_automod_settings(self.guild_id)
+        current = settings[self.feature]["enabled"]
+
+        set_automod_setting(self.guild_id, self.feature, enabled=0 if current else 1)
+
+        updated = get_automod_settings(self.guild_id)
+        config = updated[self.feature]
+
+        status = "Enabled" if config["enabled"] else "Disabled"
+
+        embed = discord.Embed(title=self.feature.replace("_", " ").title(), description="Current message filter configuration", color=discord.Color.blurple())
+
+        embed.add_field(name="Status", value=status, inline=True)
+        embed.add_field(name="Action", value=config["action"].title(), inline=True)
+        embed.add_field(name="Threshold", value=str(config["threshold"]), inline=True)
+        embed.add_field(name="Interval", value=f"{config['interval_seconds']} seconds", inline=True)
+
+        await interaction.response.edit_message(embed=embed, view=MessageFilterSettingsView(self.feature, self.guild_id))
+
+class MessageFilterSettingsView(BaseMenuView):
+    def __init__(self, feature: str, guild_id: int):
+        super().__init__()
+        self.feature = feature
+        self.guild_id = guild_id
 
 
 class AutoModMainView(discord.ui.View):
