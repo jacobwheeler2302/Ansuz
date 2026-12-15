@@ -78,13 +78,6 @@ class MessageFilterSettingsView(BaseMenuView):
 
         await interaction.response.edit_message(embed=embed, view=MessageFilterSettingsView(self.feature, self.guild_id))
 
-class MessageFilterSettingsView(BaseMenuView):
-    def __init__(self, feature: str, guild_id: int):
-        super().__init__()
-        self.feature = feature
-        self.guild_id = guild_id
-
-
 class AutoModMainView(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=300)
