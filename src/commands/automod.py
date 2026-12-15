@@ -1,7 +1,7 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from src.config import get_automod_settings, add_blocked_word
+from src.config import get_automod_settings, add_blocked_word, get_blocked_words
 
 
 class AutoMod(commands.Cog):
@@ -44,6 +44,27 @@ class AutoMod(commands.Cog):
 
         add_blocked_word(guild_id, word, match_type=match_type.value)
         await interaction.response.send_message(f"Successfully added `{word}` to the blocked words list using `{match_type.value}`")
+
+    #view blocked words list 
+    @automod_group.command(name="view", description="View the list of blocked words")
+    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def automod_view(self, interaction: discord.Interaction):
+        guild_id = interaction.guild.id
+        words = get_blocked_words(guild_id)
+
+        embed = discord.Embed(title="AutoModeration Blocked Words", description="Current blocked words in this server", colour=discord.Color.blurple())
+
+        if not words:
+            embed.description = "There are currently no blocked words in this server. Run /automod addword [word] to add a word."
+
+        else:
+            for word_id, word, match_type in words:
+                embed.add_field(name=f"ID: {word_id} - {word}", value=f"**Match Type:** {match_type.title()}", inline=True)
+
+        await interaction.response.send_message(embed=embed, ephemeral=True)
+
+        
 
 
 
