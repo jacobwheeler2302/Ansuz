@@ -4,6 +4,8 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 from discord import app_commands
+# pyrefly: ignore[missing-import]
+from src.automod.engine import AutoModEngine
 
 # Configuration
 load_dotenv()
@@ -19,6 +21,7 @@ intents.members = True
 class Ansuz(commands.Bot):
     def __init__(self):
         super().__init__(command_prefix="!", intents=intents)
+        self.automod = AutoModEngine(self)
 
     async def setup_hook(self):
         await self.load_extension("src.commands.general")
