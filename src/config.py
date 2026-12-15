@@ -194,7 +194,7 @@ AUTOMOD_DEFAULTS = {
         "settings": {}
     },
     "blocked_words": {
-        "enabled": 1,
+        "enabled": 0,
         "threshold": 1,
         "interval_seconds": 0,
         "action": "delete",

@@ -1,7 +1,9 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-from src.config import get_automod_settings, add_blocked_word, get_blocked_words
+from src.config import get_automod_settings, add_blocked_word, get_blocked_words, remove_blocked_word
+# pyrefly: ignore[missing-import]
+from src.automod.views import AutoModMainView
 
 
 class AutoMod(commands.Cog):
@@ -43,7 +45,7 @@ class AutoMod(commands.Cog):
         guild_id = interaction.guild.id
 
         add_blocked_word(guild_id, word, match_type=match_type.value)
-        await interaction.response.send_message(f"Successfully added `{word}` to the blocked words list using `{match_type.value}`")
+        await interaction.response.send_message(f"Successfully added `{word}` to the blocked words list using filter type `{match_type.value}`")
 
     #view blocked words list 
     @automod_group.command(name="view", description="View the list of blocked words")
@@ -64,8 +66,24 @@ class AutoMod(commands.Cog):
 
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
-        
+    #remove a word from the blocklist
+    @automod_group.command(name="removeword", description="Remove a word from the blocked words list")
+    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def automod_removeword(self, interaction: discord.Interaction, word: str):
+        guild_id = interaction.guild.id
 
+        remove_blocked_word(guild_id, word)
+        await interaction.response.send_message(f"Succesfully removed `{word}` from the blocked words list")
+
+    #open the menu
+    @automod_group.command(name="menu", description="Open the AutoModeration menu")
+    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def automod_menu(self, interaction: discord.Interaction):
+        embed = discord.Embed(title="Ansuz AutoModeration", description="Configure and manage your server's AutoModeration.", color=discord.Color.blurple())
+
+        await interaction.response.send_message(embed=embed, view=AutoModMainView(), ephemeral=True)
 
 
 
