@@ -2,6 +2,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 from src.mod_logging import log_moderation
+from src.utils import format_timestamp
 
 no_permissions = "I do not have permission to do that right now."
 
@@ -55,7 +56,7 @@ class Role(commands.Cog):
             "Role ID": role.id,
             "Role Colour": str(role.color),
             "Role Position": role.position,
-            "Role Created": discord.utils.format_dt(role.created_at, style="R"),
+            "Role Created": format_timestamp(role.created_at),
             "Members": len(role.members),
             "Hoisted": "Yes" if role.hoist else "No",
             "Managed": "Yes" if role.managed else "No",

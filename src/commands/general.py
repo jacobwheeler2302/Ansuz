@@ -2,7 +2,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 import asyncio
-
+from src.utils import format_timestamp
 
 class General(commands.Cog):
     def __init__(self, bot):
@@ -48,8 +48,8 @@ class General(commands.Cog):
         user_info = {
             "username": member.name,
             "displayname": member.display_name,
-            "accountcreated": member.created_at.strftime("%d-%m-%Y %H:%M:%S UTC"),
-            "serverjoined": member.joined_at.strftime("%d-%m-%Y %H:%M:%S UTC"),
+            "accountcreated": format_timestamp(member.created_at),
+            "serverjoined": format_timestamp(member.joined_at),
             "userid": member.id
         }
 
@@ -71,7 +71,7 @@ class General(commands.Cog):
             "servername": guild.name,
             "serverowner": guild.owner, 
             "membercount": guild.member_count,
-            "creationdate": guild.created_at.strftime("%d-%m-%Y %H:%M:%S UTC")
+            "creationdate": format_timestamp(guild.created_at)
         }
         
         embed.add_field(name="Server Name", value=server_info["servername"], inline=True)
@@ -97,7 +97,7 @@ class General(commands.Cog):
     #show bot info
     @app_commands.command(name="botinfo", description="View the info on this bot")
     async def botinfo(self, interaction : discord.Interaction):
-        bot_info = {"username": self.bot.user.name, "creationdate": self.bot.user.created_at.strftime("%d-%m-%Y %H:%M:%S UTC")}
+        bot_info = {"username": self.bot.user.name, "creationdate": format_timestamp(self.bot.user.created_at)}
         
         embed = discord.Embed(title=f"Info about {self.bot.user.name}", description=f"Here is the info for {self.bot.user.name}, aka this bot", color=discord.Color.blurple())
 

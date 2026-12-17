@@ -4,6 +4,7 @@ from discord.ext import commands
 from datetime import datetime, timedelta, timezone
 from src.config import set_log_channel, add_warning, get_warnings, reset_database, remove_warning
 from src.mod_logging import log_moderation
+from src.utils import format_timestamp
 
 no_permissions = "I do not have permission to do that right now."
 OWNER_ID = 944788662296670208
@@ -141,7 +142,7 @@ class Admin(commands.Cog):
         embed = discord.Embed(title=f"Warnings for {member}", color=discord.Color.orange())
 
         for warning_id, moderator_id, reason, timestamp in warnings[:10]:
-            date = discord.utils.format_dt(datetime.fromisoformat(timestamp), style="f")
+            date = format_timestamp(datetime.fromisoformat(timestamp))
             if len(reason) > 300:
                 reason = reason[:297] + "..."
             embed.add_field(name=f"Warning #{warning_id}", value=f"**Reason:** {reason}\n**Moderator:** <@{moderator_id}>\n**Date:** {date}", inline=False)

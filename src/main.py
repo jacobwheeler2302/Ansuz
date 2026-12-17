@@ -5,7 +5,7 @@ from discord.ext import commands
 from dotenv import load_dotenv
 from discord import app_commands
 # pyrefly: ignore[missing-import]
-from src.automod.engine import AutoModEngine
+from src.AutoModEngine.engine import AutoModEngine
 
 # Configuration
 load_dotenv()
