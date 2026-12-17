@@ -25,8 +25,8 @@ async def new_server(bot, guild: discord.Guild):
     owner_name = str(owner) if owner else "Unknown"
     await send_dev_notification(bot,
         f"Ansuz has been added to a new server.\n"
-        f"Server name: {guild.name}\n"
-        f"Server ID: {guild.id}\n"
-        f"Owner: {owner_name}\n"
-        f"Member count: ~{member_count}\n"
+        f"Server name: `{guild.name}`\n"
+        f"Server ID: `{guild.id}`\n"
+        f"Owner: `{owner_name}`\n"
+        f"Member count: ~`{member_count}`\n"
         f"Time: {date}")
