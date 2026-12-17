@@ -1,4 +1,4 @@
-# Imports
+#imports
 import os
 import discord
 from discord.ext import commands
@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from discord import app_commands
 # pyrefly: ignore[missing-import]
 from src.AutoModEngine.engine import AutoModEngine
+from src.dev import new_server, notify_dev
 
 # Configuration
 load_dotenv()
@@ -17,7 +18,7 @@ intents.message_content = True
 intents.members = True
 
 
-# Bot setup
+#bot setup
 class Ansuz(commands.Bot):
     def __init__(self):
         super().__init__(command_prefix="!", intents=intents)
@@ -32,18 +33,15 @@ class Ansuz(commands.Bot):
         await self.tree.sync()
 
 bot = Ansuz()
+
 #prompt owner to run /setup command
 @bot.event
 async def on_guild_join(guild: discord.Guild):
     owner = guild.owner
-
+    await new_server(bot, guild)
     if owner:
         try:
-            await owner.send(
-                f"Thanks for adding Ansuz to **{guild.name}**!\n\n"
-                "To get started, run `/setup` in your server "
-                "to configure your admin log channel."
-            )
+            await owner.send(f"Thanks for adding Ansuz to **{guild.name}**!\n\n To get started, run `/setup` in your server to configure your admin log channel.")
         except discord.Forbidden:
             print(f"Couldn't DM the owner of {guild.name}.")
 
@@ -51,6 +49,7 @@ async def on_guild_join(guild: discord.Guild):
 @bot.event
 async def on_ready():
     print(f"Ansuz is online as {bot.user}!")
+    await notify_dev(bot)
 
 #hadling errors
 @bot.tree.error
