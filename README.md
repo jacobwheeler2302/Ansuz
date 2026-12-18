@@ -1,6 +1,6 @@
 # Ansuz
 
-A Discord bot for server moderation and utilities, built with Python, `discord.py` and SQLite.
+A Discord bot for server moderation and utilities, built with Python, `discord.py` and SQLite. STILL IN DEVELOPMENT. 
 
 <a href="https://gitscore.live/repo-analyzer/jacobwheeler2302/Ansuz">
   <picture>
