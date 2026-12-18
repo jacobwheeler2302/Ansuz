@@ -103,6 +103,7 @@ class General(commands.Cog):
 
         embed.add_field(name="Name", value=bot_info["username"], inline=True)
         embed.add_field(name="Creation Date", value=bot_info["creationdate"], inline=True)
+        embed.add_field(name="Code", value="[Ansuz](https://github.com/jacobwheeler2302/Ansuz)", inline=True)
 
         await interaction.response.send_message(embed=embed)
 

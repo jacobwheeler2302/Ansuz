@@ -5,7 +5,7 @@ from discord.ext import commands
 from dotenv import load_dotenv
 from discord import app_commands
 from src.automod.engine import AutoModEngine
-from src.dev import new_server, notify_dev
+from src.dev import new_server, notify_dev, leave_server
 
 # Configuration
 load_dotenv()
@@ -36,11 +36,35 @@ bot = Ansuz()
 #prompt owner to run /setup command
 @bot.event
 async def on_guild_join(guild: discord.Guild):
-    owner = guild.owner
+    owner = guild.owner or await bot.fetch_user(guild.owner_id)
     await new_server(bot, guild)
     if owner:
         try:
-            await owner.send(f"Thanks for adding Ansuz to **{guild.name}**!\n\n To get started, run `/setup` in your server to configure your admin log channel.")
+           await owner.send(
+            f"Thanks for adding Ansuz to **{guild.name}**!\n\n"
+            "To get started, run `/setup` in your server to configure "
+            "your moderation logs and other server settings.\n\n"
+            "**Important:** Make sure the Ansuz role is positioned "
+            "above any roles you want the bot to manage.\n\n"
+            "If you have any feedback or problems, please let me know [here](https://github.com/jacobwheeler2302/Ansuz/issues)")
+
+        except discord.Forbidden:
+            print(f"Couldn't DM the owner of {guild.name}.")
+
+#prompt owner to leave feedback
+@bot.event
+async def on_guild_remove(guild: discord.Guild):
+    owner = guild.owner or await bot.fetch_user(guild.owner_id)
+    await leave_server(bot, guild)
+    if owner:
+        try:
+           await owner.send(
+                f"Ansuz has been removed from **{guild.name}**.\n\n"
+                f"Sorry to see that Ansuz didn't fulfil your needs.\n\n"
+                "If you wouldn't mind, please leave some feedback "
+                "[Feedback](https://github.com/jacobwheeler2302/Ansuz/issues).\n\n"
+                "Have a good day!")
+
         except discord.Forbidden:
             print(f"Couldn't DM the owner of {guild.name}.")
 
